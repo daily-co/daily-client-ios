@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [0.42.0] - 2026-11-30
+
+### Fixed
+
+- Fix a deadlock that occurred when reconnecting the signalling channel.
+- Fix conflicts with other WebRTC-based SDKs in the same app. The SDK's
+  libwebrtc now prefixes its public Objective-C classes (`DailyRTCVideoTrack`
+  instead of `RTCVideoTrack`), so they no longer collide with another copy of
+  WebRTC.
+
 ## [0.41.0] - 2026-10-20
 
 ### Added
