@@ -23,13 +23,13 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "Daily",
-            url: "https://sdk-downloads.daily.co/daily-client-ios-0.42.0.zip",
-            checksum: "7b2d677a92f15c1a321559e8ec51449e57b36a86dd6b4a20c8e460d6fce2404d"
+            url: "https://sdk-downloads.daily.co/daily-client-ios-0.43.0.zip",
+            checksum: "98f5f81bfb46fb032a55ce27413f9c42001b263a15aa5250f4c30fa97f1629b0"
         ),
         .binaryTarget(
             name: "DailySystemBroadcast",
-            url: "https://sdk-downloads.daily.co/daily-system-broadcast-client-ios-0.42.0.zip",
-            checksum: "0f809bc2be62b033e8716bda66bb17a94fa19ed6ddde05ce6663020ae18110ca"
+            url: "https://sdk-downloads.daily.co/daily-system-broadcast-client-ios-0.43.0.zip",
+            checksum: "9dd02347e94bb6218c267bbd9127f34e5ff1facca8ff4bde4503b1dd9d8ab6fb"
         ),
     ]
 )
