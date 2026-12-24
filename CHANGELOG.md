@@ -5,6 +5,34 @@ All notable changes to the **daily-client-ios** SDK will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.43.0] - 2026-12-24
+
+### Added
+
+- Added `aboutClient` to `ClientSettingsUpdate`, used when joining: a
+  key-value map of custom info about your client (e.g. your app's name and
+  version) that is included in the call logs for analysis. Max 10 entries;
+  keys max 64 characters (a-z, A-Z, 0-9, _, -); values max 256 characters.
+
+### Fixed
+
+- Fix a crash (SIGSEGV) when a participant joined a two-person call while the
+  local camera was turned off after having been on.
+
+- Fixed media not recovering after a meeting move or a signalling reconnection
+  more than 5 minutes after joining the call.
+
+- Fixed signalling falling back to the previous server, instead of the new one,
+  when reconnecting after a meeting move failed.
+
+- Fixed a crash (`EXC_BAD_ACCESS` in `AudioDeviceIOS::OnValidRouteChange()`
+  or `OnInterruptionBegin()`) on an audio route change or interruption after
+  the last `CallClient` was released. The SDK's audio device was never freed
+  and could stay subscribed to audio session notifications after its WebRTC
+  thread had been destroyed.
+
+- Fixed a leak of the native audio source of every custom audio track added
+  with `addCustomAudioTrack()` or `updateCustomAudioTrack()`.
 
 ## [0.42.0] - 2026-11-30
 
